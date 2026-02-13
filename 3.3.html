@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Person Class Hierarchy</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 600px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .italic {
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+// Base Class
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name}.`;
+  }
+}
+
+// Student Class (Inheritance)
+class Student extends Person {
+  constructor(name, age, major) {
+    super(name, age); // Call parent constructor
+    this.major = major;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name} and I'm studying ${this.major}.`;
+  }
+}
+
+// Teacher Class (Inheritance)
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age);
+    this.subject = subject;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name} and I teach ${this.subject}.`;
+  }
+}
+
+function App() {
+
+  const people = [
+    new Person("Alex Johnson", 30),
+    new Student("Emma Watson", 20, "Computer Science"),
+    new Teacher("Dr. James Wilson", 45, "Mathematics")
+  ];
+
+  return (
+    <div className="container">
+      <h1>Person Class Hierarchy</h1>
+
+      {people.map((person, index) => (
+        <div key={index} className="card">
+          <h2>
+            {person.name} (
+            {person instanceof Student
+              ? "Student"
+              : person instanceof Teacher
+              ? "Teacher"
+              : "Person"}
+            )
+          </h2>
+
+          <p>Age: {person.age}</p>
+          <p className="italic">{person.introduce()}</p>
+
+          {person instanceof Student && (
+            <p>Major: {person.major}</p>
+          )}
+
+          {person instanceof Teacher && (
+            <p>Teaching: {person.subject}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+</script>
+</body>
+</html>
